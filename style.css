@@ -34,3 +34,7 @@ textarea { width:100%; padding:12px; border:1px solid var(--line); border-radius
 .foot { margin-top:36px; color:var(--ink2); font-size:13px; }
 #addnum{font:inherit;font-size:18px;padding:10px;border:1px solid #bbb;border-radius:10px;width:9em;text-align:center}
 .hadith{border-inline-start-color:#b08a3e;background:#f6efe0}
+details.month{border-bottom:1px solid var(--line)}
+.monthsum{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;font-weight:700;cursor:pointer;list-style:none}
+.monthsum::-webkit-details-marker{display:none}
+.dayrow{display:flex;width:100%;justify-content:space-between;align-items:baseline;min-height:48px;padding:10px 6px;border:0;border-top:1px solid var(--line);background:transparent;font:inherit;font-size:16px;color:var(--ink);text-align:start}

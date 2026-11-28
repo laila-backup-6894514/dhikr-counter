@@ -38,6 +38,50 @@
     $('quote').hidden = false;
   }
 
+
+  var openMonths = {};
+  function renderHistory() {
+    var h = $('history'); h.textContent = '';
+    var keys = Object.keys(data.days).sort().reverse(), ym = today.slice(0, 7);
+    if (!keys.length) { h.appendChild(el('p', '', 'لسه مفيش أيام متسجلة.')); return; }
+    var groups = {}, order = [];
+    keys.forEach(function (d) { var m = d.slice(0, 7); if (!groups[m]) { groups[m] = []; order.push(m); } groups[m].push(d); });
+    order.forEach(function (m) {
+      var tot = 0; groups[m].forEach(function (d) { tot += data.days[d].count; });
+      var det = el('details', 'month'); if (m === ym || openMonths[m]) det.open = true;
+      det.ontoggle = function () { openMonths[m] = det.open; };
+      var sum = el('summary', 'monthsum'); sum.appendChild(el('span', '', mlab(m))); sum.appendChild(el('span', 'daycount', tot));
+      det.appendChild(sum);
+      groups[m].forEach(function (d) {
+        var b = el('button', 'dayrow'); b.type = 'button';
+        b.appendChild(el('span', 'dayname', lab(d))); b.appendChild(el('span', 'daycount', data.days[d].count));
+        b.onclick = function () { location.hash = 'day=' + d; };
+        det.appendChild(b);
+      });
+      h.appendChild(det);
+    });
+  }
+  function renderDay(d) {
+    var v = data.days[d];
+    if (!v) { location.hash = 'history'; return; }
+    $('dvdate').textContent = lab(d); $('dvcount').textContent = v.count;
+    var ad = v.adds || [];
+    $('dvadds').textContent = ad.length ? 'منها إضافات يدوية: ' + ad.join(' + ') : ''; $('dvadds').hidden = !ad.length;
+    var n = v.note; $('dvnote').textContent = n || 'من غير ملاحظة'; $('dvnote').className = n ? 'daynote' : 'daynote none';
+  }
+  function route() {
+    var hs = location.hash.replace(/^#/, ''), m = /^day=(\d{4}-\d{2}-\d{2})$/.exec(hs);
+    var view = m ? 'day' : (hs === 'history' ? 'hist' : 'main');
+    $('mainview').hidden = view !== 'main'; $('histview').hidden = view !== 'hist'; $('dayview').hidden = view !== 'day';
+    if (view === 'hist') renderHistory();
+    if (view === 'day') renderDay(m[1]);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  $('openhist').onclick = function () { location.hash = 'history'; };
+  $('histback').onclick = function () { location.hash = ''; };
+  $('dayback').onclick = function () { location.hash = 'history'; };
+
   var noteDirty = false;
   function render() {
     var c = cur();
@@ -51,20 +95,6 @@
     var ym = today.slice(0, 7), total = 0;
     Object.keys(data.days).forEach(function (d) { if (d.slice(0, 7) === ym) total += data.days[d].count; });
     $('monthtotal').textContent = total;
-    var h = $('history'); h.textContent = '';
-    var keys = Object.keys(data.days).sort().reverse(), lastM = '';
-    if (!keys.length) h.appendChild(el('p', '', 'لسه مفيش أيام متسجلة.'));
-    keys.forEach(function (d) {
-      if (d.slice(0, 7) !== ym && d.slice(0, 7) !== lastM) { lastM = d.slice(0, 7); h.appendChild(el('p', 'monthhead', mlab(lastM))); }
-      var box = el('div', 'day'), head = el('div', 'dayhead');
-      head.appendChild(el('span', 'dayname', lab(d))); head.appendChild(el('span', 'daycount', data.days[d].count));
-      box.appendChild(head);
-      var ad = data.days[d].adds || [];
-      if (ad.length) box.appendChild(el('p', 'daynote', 'منها إضافات يدوية: ' + ad.join(' + ')));
-      var n = data.days[d].note;
-      box.appendChild(el('p', n ? 'daynote' : 'daynote none', n || 'من غير ملاحظة'));
-      h.appendChild(box);
-    });
     var g = $('goals'); g.textContent = '';
     [100, 300, 500, 1000].forEach(function (n) {
       var b = el('button', 'btn' + (n === data.goal ? ' sel' : ''), n); b.type = 'button';
@@ -127,7 +157,7 @@
     } catch (e) { $('backupmsg').textContent = 'النص ده مش نسخة احتياطية صحيحة. انسخها كاملة.'; }
   };
 
-  renderHadith(); renderQuote(); render();
+  renderHadith(); renderQuote(); render(); route();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();

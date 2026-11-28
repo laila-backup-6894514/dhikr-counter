@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
+<main id="mainview">
   <h1>سبحة الاستغفار</h1>
   <p id="date" class="sub"></p>
 
@@ -39,7 +39,7 @@
 
   <h2>السجل</h2>
   <p>مجموع الشهر ده: <b id="monthtotal">0</b></p>
-  <div id="history"></div>
+  <div class="row"><button id="openhist" class="btn primary" type="button">افتح السجل</button></div>
 
   <h2>إعدادات</h2>
   <p class="label">هدف اليوم</p>
@@ -55,6 +55,21 @@
   <p id="backupmsg" class="sub"></p>
 
   <p class="foot">الأرقام والملاحظات بتتحفظ على تليفونك بس، ومفيش إعلانات ولا حسابات. بتشتغل من غير نت بعد أول فتح.</p>
+</main>
+<main id="histview" hidden>
+  <div class="row"><button id="histback" class="btn" type="button">رجوع</button></div>
+  <h1>السجل</h1>
+  <p class="sub">اضغط على اليوم علشان تشوف التفاصيل والملاحظة.</p>
+  <div id="history"></div>
+</main>
+<main id="dayview" hidden>
+  <div class="row"><button id="dayback" class="btn" type="button">رجوع للسجل</button></div>
+  <h1 id="dvdate"></h1>
+  <div id="dvcount" class="count"></div>
+  <p class="sub">مرة استغفار</p>
+  <p id="dvadds" class="daynote"></p>
+  <h2>ملاحظة اليوم</h2>
+  <p id="dvnote" class="daynote"></p>
 </main>
 <script src="quotes.js"></script>
 <script src="app.js"></script>
