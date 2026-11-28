@@ -33,3 +33,4 @@ textarea { width:100%; padding:12px; border:1px solid var(--line); border-radius
 .monthhead { font-weight:600; color:var(--ink2); margin:22px 0 0; }
 .foot { margin-top:36px; color:var(--ink2); font-size:13px; }
 #addnum{font:inherit;font-size:18px;padding:10px;border:1px solid #bbb;border-radius:10px;width:9em;text-align:center}
+.hadith{border-inline-start-color:#b08a3e;background:#f6efe0}

@@ -25,6 +25,10 @@
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
+  function renderHadith() {
+    var h = window.HADITH; if (!h) { $('hadith').hidden = true; return; }
+    $('htext').textContent = h.text; $('hsrc').textContent = h.source || '';
+  }
   function renderQuote() {
     var q = window.QUOTES || [];
     if (!q.length) { $('quote').hidden = true; return; }
@@ -123,7 +127,7 @@
     } catch (e) { $('backupmsg').textContent = 'النص ده مش نسخة احتياطية صحيحة. انسخها كاملة.'; }
   };
 
-  renderQuote(); render();
+  renderHadith(); renderQuote(); render();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
