@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5f9687">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>سبحة الاستغفار</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>سبحة الاستغفار</h1>
+  <p id="date" class="sub"></p>
+
+  <section id="quote" class="quote" hidden><p id="qtext"></p><p id="qsrc"></p></section>
+
+  <div id="count" class="count" aria-live="polite">0</div>
+  <button id="tap" class="tap" type="button">أستغفر الله</button>
+  <div class="bar"><div id="barfill"></div></div>
+  <div class="meta"><span>الهدف: <b id="goaltxt">100</b> (<b id="pct">0</b>%)</span><span>أيام متتالية: <b id="streak">0</b></span></div>
+  <div class="row"><button id="undo" class="btn ghost" type="button">تراجع واحدة</button></div>
+  <h2>أضف عدد</h2>
+  <p>لو استغفرت بعيد عن التليفون (مثلًا بمسبحة إلكترونية)، اكتب العدد هنا.</p>
+  <div class="row"><input id="addnum" type="number" inputmode="numeric" min="1" max="100000" placeholder="مثلًا 200" aria-label="أضف عدد"> <button id="addbtn" class="btn primary" type="button">أضف عدد</button></div>
+  <div class="row"><button id="undoadd" class="btn ghost" type="button" hidden>تراجع عن آخر إضافة</button></div>
+  <p id="addmsg"></p>
+
+  <h2>ملاحظة اليوم</h2>
+  <p>اكتب إيه اللي ربنا نجّاك منه، أو إيه اللي اتغير واتحسّن في حياتك النهاردة وإنت مداوم على الاستغفار.</p>
+  <textarea id="note" rows="5" placeholder="اكتب هنا…"></textarea>
+  <div class="row"><button id="savenote" class="btn primary" type="button">الملاحظة محفوظة</button></div>
+
+  <h2>السجل</h2>
+  <p>مجموع الشهر ده: <b id="monthtotal">0</b></p>
+  <div id="history"></div>
+
+  <h2>إعدادات</h2>
+  <p class="label">هدف اليوم</p>
+  <div id="goals" class="row"></div>
+  <div class="row"><button id="awake" class="btn" type="button">خلّي الشاشة صاحية</button></div>
+  <p id="awakemsg" class="sub"></p>
+
+  <h2>نسخة احتياطية</h2>
+  <p>اضغط "انسخ" واحفظ النص في مكان آمن (رسالة واتساب لنفسك مثلًا). لو البيانات ضاعت، الصقه تحت واضغط استرجاع. الاسترجاع بيدمج ومابيمسحش حاجة.</p>
+  <div class="row"><button id="copy" class="btn" type="button">انسخ نسخة احتياطية</button></div>
+  <textarea id="import" rows="3" dir="ltr" placeholder="الصق النسخة الاحتياطية هنا…"></textarea>
+  <div class="row"><button id="restore" class="btn" type="button">استرجاع</button></div>
+  <p id="backupmsg" class="sub"></p>
+
+  <p class="foot">الأرقام والملاحظات بتتحفظ على تليفونك بس، ومفيش إعلانات ولا حسابات. بتشتغل من غير نت بعد أول فتح.</p>
+</main>
+<script src="quotes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
